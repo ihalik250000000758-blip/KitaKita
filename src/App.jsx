@@ -2,7 +2,7 @@
  * =============================================================================
  * FILE OVERVIEW: App.jsx
  * =============================================================================
- *
+ *test
  * WHAT THIS FILE DOES
  * -------------------
  * App.jsx is the root of the "Kita Kita" cash-register app. It exports one
