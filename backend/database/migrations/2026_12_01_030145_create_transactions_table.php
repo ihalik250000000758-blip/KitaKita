@@ -10,13 +10,18 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')
+                  ->constrained()
+                  ->cascadeOnDelete();
             $table->foreignId('category_id')
                   ->constrained()          // references categories.id
                   ->restrictOnDelete();    // MySQL blocks deleting a category that has transactions
             $table->date('transaction_date');
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->decimal('amount', 12, 2);
             $table->timestamps();
+
+            $table->index(['user_id', 'transaction_date']);
         });
     }
 

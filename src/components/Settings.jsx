@@ -48,7 +48,8 @@ import { useAuth } from '../hooks/useAuth.js'
 // Import the two custom form hooks: focus-after-loading and the form state manager
 import { useFocusWhenIdle, useForm } from '../hooks/useForm.js'
 // Import AuthError (expected auth failure class) and loadUsers (reads all stored accounts)
-import { AuthError, loadUsers } from '../utils/auth.js'
+import { AuthError } from '../utils/auth.js'
+import { api } from '../api/client.js'
 // Import the object of reusable validation rules
 import { validators } from '../utils/validation.js'
 
@@ -296,8 +297,10 @@ function AccountForm({ user, onSaved, onEdit }) {
 // Read-only list of accounts. Only rendered for administrators.
 // Internal component with no props; it lists every registered account
 function AdminPanel() {
-  // Read all stored accounts (an array of user objects) from storage; this runs on every render of AdminPanel
-  const accounts = loadUsers()
+  const [accounts, setAccounts] = useState([])
+  useEffect(() => {
+    api.get('/admin/users').then((res) => setAccounts(res)).catch(() => setAccounts([]))
+  }, [])
   // Return the panel JSX
   return (
     // Section landmark named by the heading below

@@ -10,7 +10,7 @@ class Transaction extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['category_id', 'transaction_date', 'description', 'amount'];
+    protected $fillable = ['user_id', 'category_id', 'transaction_date', 'description', 'amount'];
 
     protected function casts(): array
     {
@@ -18,6 +18,11 @@ class Transaction extends Model
             'transaction_date' => 'date',
             'amount' => 'decimal:2',
         ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function category(): BelongsTo
